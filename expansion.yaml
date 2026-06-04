@@ -1,0 +1,95 @@
+name: Curso We Agency — Sistema 1×10
+slug: expansao-sistema1x10
+version: 1.0.0
+description: Entrega o Sistema 1×10 para alunos do curso We Agency. Instala o motor de conteúdo (Rex, Cop, Pub, Ana + design pack Iris, Charta, Pixel), a entrevista de onboarding guiada (/onboarding) que captura a marca do aluno e gera as Diretrizes DI-004/DI-003, o pipeline FT-004 e os SOPs do pipeline. Generalizado para nichos não-regulados (B2C, B2B, local, ONG). v1: setor regulado e multilíngue param no gate de elegibilidade (fila v3) — a camada de compliance é preparação para a v3, NÃO operacional na v1.
+category: agent_pack
+expansion_type: agent_pack
+requires_scaffold_version: ">=1.7.0 <3.0.0"
+# requires_agents: agentes BASE da WeWiki que ESTE pacote assume já instalados.
+#  - Larry: orquestrador, conduz /onboarding e roteia o pipeline.
+#  - Pax:   pesquisa de tema (E1) — owner de SOP-061. NÃO é adicionado por esta expansão.
+#  - Mack:  automação/propagação de copy (E10) — owner de SOP-070. NÃO é adicionado por esta expansão.
+# O Larry BLOQUEIA a instalação se algum destes estiver faltando (ver FT-003).
+requires_agents: [Larry, Pax, Mack]
+license: proprietary
+author: We Love Business
+
+# Manifesto completado pela tarefa tar-2026-06-02-008 (Nolan, 2026-06-04):
+#  - adds_agents: 7 WeAgents generalizados v2 (cada um com AGENTS.md + shim.md)
+#  - adds_sops: pipeline 1×10 (SOP-060…SOP-070) generalizado + onboarding
+#  - adds_guidelines: DI-003-base + DI-004-base (templates em branco, parametrizados por marca)
+# Correções de QA aplicadas (Nolan, 2026-06-04): faixa de scaffold (<3.0.0); FT-004 embarcado via
+# adds_fluxos; SOP-014/SOP-015 embarcados; template via adds_models (Wiki equipe/Modelos/); gate de
+# Stories manual no SOP-067; caminho manual Tier 1 em SOP-065/SOP-067; defaults visuais em DI-003-base;
+# Bloco C0 rotulado como PREPARAÇÃO v3 (NÃO operacional na v1 — regulado para no gate de elegibilidade).
+# Pendências fora do empacotamento: os 12 eixos do spec sistema-1x10-generalizacao-v2-spec.md; o motor
+# (scripts/storage Tier 2) é resolvido na instalação. A camada de compliance é v3, não ativa na v1.
+
+adds_agents:
+  - { name: rex,    role: "Coordenador de Estratégia (E0/E3)",        dir: agents/rex }
+  - { name: cop,    role: "Copywriter (E5)",                          dir: agents/cop }
+  - { name: pub,    role: "Especialista em Publicação (E9)",          dir: agents/pub }
+  - { name: ana,    role: "Analista de Performance (E10)",            dir: agents/ana }
+  - { name: iris,   role: "Design System / Identidade Visual",        dir: agents/iris }
+  - { name: charta, role: "Designer de Infográficos (E6 — caderno secreto)", dir: agents/charta }
+  - { name: pixel,  role: "Especialista Visual (E3/E5)",              dir: agents/pixel }
+
+adds_fluxos:
+  - { slug: FT-004-sistema-1x10, file: fluxos/FT-004-sistema-1x10.md }   # pipeline 1×10 generalizado (FT-003 §3.4 suporta fluxos); referenciado em 15+ lugares do bundle
+
+adds_sops:
+  - { default_owner: Larry,  file: sops/SOP-conduzir-onboarding-1x10.md }
+  - { default_owner: iris,   file: sops/SOP-014-criar-design-system.md }                 # design system (rota da Iris no onboarding, Bloco G)
+  - { default_owner: iris,   file: sops/SOP-015-auditar-conformidade-design-system.md }  # auditoria de conformidade visual (parceira do SOP-014)
+  - { default_owner: charta, file: sops/SOP-016-criar-infografia.md }                    # skill canônica da Charta (E6 / layout) — referenciada por charta e pixel
+  - { default_owner: pixel,  file: sops/SOP-017-gerar-imagem-estilizada.md }             # skill canônica do Pixel (estilização) — referenciada por pixel e charta
+  - { default_owner: rex,    file: sops/SOP-060-1x10-e0-rex-calendario-editorial.md }
+  - { default_owner: pax,    file: sops/SOP-061-1x10-e1-pax-pesquisa-tema.md }
+  - { default_owner: rex,    file: sops/SOP-062-1x10-e3-rex-hooks-titulo.md }
+  - { default_owner: pixel,  file: sops/SOP-063-1x10-e3-pixel-thumbnail.md }
+  - { default_owner: cop,    file: sops/SOP-064-1x10-e5-cop-criar-copy.md }
+  - { default_owner: pixel,  file: sops/SOP-065-1x10-e5-pixel-reels-carrossel.md }
+  - { default_owner: charta, file: sops/SOP-066-1x10-e6-charta-caderno-secreto.md }   # etapa padrão do pipeline (E6) — todo tema gera caderno
+  - { default_owner: pub,    file: sops/SOP-067-1x10-e9-pub-publicar-metricool.md }    # validado 2026-06-04
+  - { default_owner: ana,    file: sops/SOP-068-1x10-e10-ana-analise-resultados.md }   # validado 2026-06-04
+  - { default_owner: cop,    file: sops/SOP-069-1x10-transversal-cop-tom-de-voz.md }   # template de caderno de voz, a preencher por marca
+  - { default_owner: mack,   file: sops/SOP-070-1x10-transversal-mack-propagar-copy.md }
+
+adds_guidelines:
+  - { slug: DI-003-base, file: guidelines/DI-003-base.md }   # design system em branco, parametrizado por marca
+  - { slug: DI-004-base, file: guidelines/DI-004-base.md }   # contexto de marca em branco + Bloco C0 compliance
+
+# O template de entrevista vai para Wiki equipe/Modelos/ no aluno (a SKILL.md e o SOP de onboarding
+# esperam ele lá: Wiki equipe/Modelos/entrevista-onboarding-1x10.md). Declarado via adds_models
+# (FT-003 §3.5 instala em Wiki equipe/Modelos/), não adds_templates (que o FT-003 não processa de forma confiável).
+adds_models:
+  - { file: templates/entrevista-onboarding-1x10.md }   # instala em Wiki equipe/Modelos/entrevista-onboarding-1x10.md
+
+# Documentos de apoio embarcados (lidos pelo onboarding por caminho relativo dentro da expansão).
+# A dash (Flow, Tier 2) também entra por adds_docs: o FT-003 §3.8 instala em
+# Wiki equipe/docs-expansoes/<slug>/ — pasta da árvore ATIVA da WeWiki, que
+# sobrevive ao arquivamento da expansão (§7) e que o aluno abre no navegador
+# (file://). Destino final: Wiki equipe/docs-expansoes/curso-weagency/dashboard/index.html
+# (+ dashboard/assets/). O onboarding aponta o aluno Tier 2 para esse caminho.
+adds_docs:
+  - { file: docs/escopo-lancamento-v1.md }      # gate de elegibilidade v1 (lista verde/vermelha)
+  - { file: docs/we-agency-onboarding-kit.md }  # visão geral da entrega ao aluno
+  - { file: dashboard/index.html }              # dash Flow (Tier 2, OPCIONAL) — aluno abre no navegador (file://)
+  - { file: dashboard/README.md }               # como abrir/preencher a dash + pendência agente→Flow
+  - { file: dashboard/assets/fonts/lufga-regular.otf }
+  - { file: dashboard/assets/fonts/lufga-italic.otf }
+  - { file: dashboard/assets/fonts/lufga-medium.otf }
+  - { file: dashboard/assets/fonts/lufga-semibold.otf }
+  - { file: dashboard/assets/fonts/lufga-bold.otf }
+  - { file: dashboard/assets/fonts/lufga-extra-bold.otf }
+  - { file: dashboard/assets/fonts/lufga-black.otf }
+  - { file: dashboard/assets/fonts/Chalkiez-Regular.otf }
+
+adds_skills:
+  - { dir: skills/onboarding }
+
+post_install_steps:
+  - "Requer os agentes base Pax (pesquisa, E1) e Mack (automação/propagação, E10) já presentes na instalação WeWiki: SOP-061 referencia o Pax e SOP-070 referencia o Mack. Esta expansão NÃO os instala."
+  - "Rode /onboarding para configurar sua marca: o Larry conduz uma entrevista guiada e gera as Diretrizes DI-004 (contexto) e DI-003 (visual) da sua marca."
+  - "Depois, rode um primeiro ciclo de teste E0→E10 do pipeline 1×10 com um tema piloto."
+  - "OPCIONAL (Tier 2): a dash visual (Flow) fica em Wiki equipe/docs-expansoes/curso-weagency/dashboard/index.html. Abra-a no navegador (duplo-clique = file://). Ela é um trilho visual opcional; o aluno Tier 1 opera 100% em markdown e NÃO precisa dela. No passo OPCIONAL do /onboarding o Larry preenche EMPRESA (nome+sigla) e BRANDS (3 cores do DI-003-<marca>) no topo do index.html. Pendência conhecida: o conteúdo do pipeline entra na dash manualmente (seed populado à mão / via Larry) — a integração automática agentes→Flow é trabalho FUTURO (ver dashboard/README.md)."
