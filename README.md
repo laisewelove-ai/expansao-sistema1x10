@@ -25,6 +25,8 @@ A expansão que transforma a sua **WeWiki** num estúdio de conteúdo completo: 
 4. **Abra o Larry** (o orquestrador da sua WeWiki). Ele detecta a expansão nova e oferece instalar — é só confirmar.
 5. Quando terminar, digite **`/onboarding`** e siga a entrevista. Pronto: a sua marca está configurada e o Sistema 1×10 já pode rodar.
 
+> 💡 **Se a sua WeWiki está no iCloud Drive:** alguns arquivos podem estar "na nuvem" (não baixados ainda). Antes de instalar, abra a pasta `expansao-sistema1x10` no Finder e garanta que tudo está baixado (clique direito → *Baixar agora*, se aparecer o ícone de nuvem). O Larry usa cópia segura (`ditto`/`rsync`) na instalação, mas materializar os arquivos antes evita qualquer cópia parcial.
+
 ---
 
 ## Depois de instalar
