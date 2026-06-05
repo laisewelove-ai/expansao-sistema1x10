@@ -119,6 +119,10 @@ Seguidores ganhos atribuíveis ao tema; alcance acumulado; **resultado no KPI de
 
 Cada marca declara no `DI-004-<marca>` (Bloco 06): o **KPI de sucesso**, o **destino do CTA** (ferramenta de DM / formulário / WhatsApp), o **rastreador de link** e a **fonte de Ads**. A camada Metricool é a mesma para todos. A venda final fica fora do E10.
 
+## Depósito na dash (opcional · Tier 2)
+
+Se a marca usa a dash visual (Flow, Tier 2), deposite os relatórios no campo `ana` do tema — `h24`, `h72` e `d7:{reach,engage,best,notes}` — seguindo o [[SOP-depositar-na-dash]] (e **bumpar `WEWIKI_1X10_SEED_VERSION`**). Opcional: o espelho em markdown em `Entregas/Sistema1x10/<marca>/<data>/analise/` é a versão Tier 1 — o aluno só-markdown opera sem a dash.
+
 ## Referências
 
 - [[FT-004-sistema-1x10]]

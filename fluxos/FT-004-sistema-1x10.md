@@ -98,7 +98,7 @@ Todo derivado tem um único objetivo: **informar E mover a pessoa em direção a
 5. **Depósito imediato:** cada agente deposita no flow assim que conclui seu bloco — Cop ao terminar script (E5), ao terminar Branch A (E5), ao terminar Branch B template (E5); Charta ao terminar o Caderno (E6). Nenhum agente aguarda review de terceiro para depositar.
 6. **E8 é em bloco** pelo canal configurado — o fundador vê tudo já na dash, aprova de uma vez.
 7. **E10 retroalimenta a fila:** Rex ajusta temas com base no relatório da Ana.
-8. **Todo depósito = no flow configurado.** O Obsidian espelha — nunca depósito manual paralelo.
+8. **Todo depósito = no flow configurado.** O Obsidian espelha — nunca depósito manual paralelo. **Quando a marca usa a dash visual (Flow, Tier 2), o depósito segue o [[SOP-depositar-na-dash]]** (cada agente escreve o campo da sua etapa no `seed.js` e bumpa a versão). Marca Tier 1 só-markdown não tem dash e pula o depósito — o markdown em `Entregas/Sistema1x10/<marca>/<tema>/` já é a entrega.
 
 ---
 
@@ -137,6 +137,7 @@ Larry é o orquestrador oficial. Rex é guardião da fila estratégica (E0, E3, 
 
 - [[SOP-069-1x10-transversal-cop-tom-de-voz]] (Cop) — caderno de voz da marca (`DI-004-<marca>` §05)
 - [[SOP-070-1x10-transversal-mack-propagar-copy]] (Mack) — editar copy já depositada
+- [[SOP-depositar-na-dash]] (Larry) — como cada agente deposita o campo da sua etapa na dash visual (Flow, Tier 2 · opcional)
 
 ### Outras
 

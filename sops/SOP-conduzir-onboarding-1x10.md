@@ -102,8 +102,16 @@ Notas:
 - **Fontes/identidade:** as fontes Lufga/Chalkiez em `assets/fonts/` são só fallback de layout. O aluno troca pelas fontes do `DI-003-<marca>` dele (editar os `@font-face` no topo do `index.html`). Nenhum asset da marca-mãe (ex.: `umbrella.svg`) acompanha o pacote.
 - **Pendência conhecida:** o conteúdo do pipeline entra na dash **manualmente** (seed populado à mão / via Larry). A integração automática agentes→seed do Flow (depósito direto de E5/E6/E10 no formato do Flow) é **trabalho FUTURO** — formato do seed documentado em `dashboard/README.md`.
 
+### 4c. Configurar as ferramentas de produção (gerador de imagem + publicação)
+O motor é foto-dependente (thumbnail E3, reels/carrossel E5, assets E5.5, caderno E6). Sem um gerador configurado, o aluno cai no fallback manual (Canva) em toda peça visual. Deixe isto **ligado** já no onboarding:
+
+- **Gerador de imagem (Caminho A — recomendado, custo zero).** Verifique se o aluno tem o `codex` CLI instalado e logado (OAuth ChatGPT/Codex dele). Se sim, registre no `DI-004-<marca>` §06 que o gerador padrão é a skill `gerar-imagem` (custo zero, na subscription do aluno). Se não tiver, oriente a instalar/logar, **ou** registre que a marca opera em modo briefing-manual (SOP-017 Caminho C) até configurar. **Importante:** o Claude Code puro não gera imagem nativamente — sem a skill `gerar-imagem`, 100% das peças visuais sairiam manuais.
+- **Render de carrossel.** Se a marca usa carrossel, confirme `node`/`puppeteer` disponível para a skill `render-carrossel` (PNGs 1080×1350 a partir do `carrosseis.md` + `DI-003`). Sem isso, carrossel é manual no Canva.
+- **Publicação/análise (OPCIONAL).** Pergunte se o aluno quer ligar a publicação e a análise automáticas (E9/E10). Se sim, acione a skill `conectar-metricool` (coleta `METRICOOL_API_TOKEN`/`USER_ID`/`BLOG_ID` por marca, grava em `.env` local — nunca no markdown versionado — e anota no `DI-004-<marca>` §06 apenas que está conectado). Se não, deixe claro que E9/E10 rodam em modo manual (agendador nativo + leitura manual de métricas) — o ciclo não trava.
+
 ### 5. Confirmar e apontar o próximo passo
 - Anunciar ao aluno: "sua marca está configurada. DI-004 e DI-003 prontos."
+- Confirmar o estado das ferramentas: gerador de imagem (`gerar-imagem`) ligado ou em modo manual; carrossel programático ou manual; publicação Metricool conectada ou manual.
 - Apontar o próximo passo do fluxo de entrega: rodar o primeiro ciclo de teste E0→E10 do [[FT-004-sistema-1x10]] com um tema piloto.
 
 ## Anti-padrões

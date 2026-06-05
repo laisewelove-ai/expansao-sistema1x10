@@ -194,3 +194,9 @@ Pesquisa que **não** é do Sistema 1×10 (due diligence, mercado avulso, pessoa
 
 - SOP-064 — depósito de entregas (E5/E6) no flow.
 - SOP-070 — propagação de alterações de copy no pipeline 1×10.
+
+---
+
+## Depósito na dash (opcional · Tier 2)
+
+Se a marca usa a dash visual (Flow, Tier 2), deposite o dossiê desta etapa no campo `research` do tema, seguindo o [[SOP-depositar-na-dash]] (abrir `seed.js`, preencher `research.summary`/`research.content`, **bumpar `WEWIKI_1X10_SEED_VERSION`**). Opcional: o markdown em `Entregas/Sistema1x10/<marca>/<tema>/` continua sendo o espelho — o aluno Tier 1 (só-markdown) opera sem a dash.

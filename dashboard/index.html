@@ -35,6 +35,11 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Sistema 1×10 · Fila de Temas</title>
+<!-- DEPÓSITO DE CONTEÚDO (agentes → Flow): carrega data/seed.js se existir.
+     file://-friendly e OPCIONAL — se o arquivo não existir, o <script> falha
+     em silêncio e a dash segue com o template interno (seedThemes()). Define
+     window.WEWIKI_1X10_SEED. Ver dashboard/data/README.md. -->
+<script src="data/seed.js"></script>
 <style>
 /* Fontes Lufga/Chalkiez: FALLBACK de layout apenas. O aluno troca pelas fontes
    do DI-003-<marca> dele (substituir os arquivos em assets/fonts/ ou estes @font-face). */
@@ -794,11 +799,18 @@ function getSK()    { return getBrand().sk; }
 // Supabase, isto apenas reseta o seed quando o template muda.
 const CACHE_SCHEMA_VERSION = 7;
 const CACHE_VERSION_KEY = '1x10-cache-version';
+// FONTE DE VERDADE (modo aluno, SEM Supabase) = data/seed.js. Quando um agente deposita,
+// ele bumpa window.WEWIKI_1X10_SEED_VERSION no seed.js → a dash detecta a divergência e
+// re-hidrata do arquivo (descarta o cache velho do navegador). Sem isto, o aluno daria F5
+// depois de um depósito e ainda veria o conteúdo antigo (preso no localStorage).
+const EFFECTIVE_CACHE_VERSION = (window.WEWIKI_1X10_SEED_VERSION != null)
+  ? String(window.WEWIKI_1X10_SEED_VERSION)
+  : String(CACHE_SCHEMA_VERSION);
 
 (function resetStaleCache() {
   try {
     const stored = localStorage.getItem(CACHE_VERSION_KEY);
-    if (String(stored) === String(CACHE_SCHEMA_VERSION)) return; // cache já está na versão certa
+    if (String(stored) === EFFECTIVE_CACHE_VERSION) return; // cache já está na versão certa
     // Versão divergente OU inexistente → limpa SÓ as chaves de estado de
     // conteúdo do 1×10 (uma por marca, geradas por getSK()/BRANDS[*].sk).
     // NUNCA localStorage.clear() — isso derrubaria active-brand, tts-rate etc.
@@ -806,7 +818,7 @@ const CACHE_VERSION_KEY = '1x10-cache-version';
       const sk = BRANDS[slug] && BRANDS[slug].sk;
       if (sk) localStorage.removeItem(sk);
     });
-    localStorage.setItem(CACHE_VERSION_KEY, String(CACHE_SCHEMA_VERSION));
+    localStorage.setItem(CACHE_VERSION_KEY, EFFECTIVE_CACHE_VERSION);
     console.info('[cache] versão divergente — estado local limpo, será re-hidratado do seed.');
   } catch (e) { /* localStorage indisponível: segue com seed */ }
 })();
@@ -1098,6 +1110,13 @@ function todayStr() { return fmtLocalDate(new Date()); }
 function currentMonthStart() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), 1); }
 
 function seedThemes() {
+  // DEPÓSITO EXTERNO (agentes → Flow): se data/seed.js populou o array global
+  // window.WEWIKI_1X10_SEED, ele tem prioridade — a dash usa o conteúdo real
+  // depositado pelos agentes do pipeline, sem precisar editar este HTML.
+  // Vazio/ausente → cai no template interno abaixo. Ver dashboard/data/README.md.
+  if (Array.isArray(window.WEWIKI_1X10_SEED) && window.WEWIKI_1X10_SEED.length) {
+    return window.WEWIKI_1X10_SEED;
+  }
   // Seed do TEMPLATE do aluno: apenas placeholders genéricos, sem conteúdo real.
   // Datas RELATIVAS a hoje → sempre existe um tema "de hoje" ao abrir.
   // (Pendência conhecida: estes temas são populados manualmente / via Larry. A

@@ -65,7 +65,7 @@ Se uma seção necessária estiver vazia, **pare**. Dois caminhos:
 
 Antes de redigir o prompt, confirme o caminho:
 
-- **Caminho A — Gerador configurado no onboarding disponível (PADRÃO).** Verifique se a ferramenta de geração definida no onboarding (gerador nativo do LLM ou API/MCP já conectada) está acessível. Se sim, use-a diretamente. Prossiga para o Passo 3.
+- **Caminho A — Skill `gerar-imagem` embarcada (PADRÃO).** O pack embarca a skill `gerar-imagem` (instalada em `~/.claude/skills/gerar-imagem/` pelo FT-003 §3.7): gera via `codex exec` usando o **OAuth Codex/ChatGPT do próprio aluno**, custo zero, sem API paga e sem credencial fixa. Confirme a capacidade (`command -v codex` + login Codex). Se disponível, leia a skill e use-a diretamente. Prossiga para o Passo 3. **Atenção:** o Claude Code puro NÃO gera imagem nativamente — esta skill é o caminho real para o aluno; sem ela, o default seria sempre o fallback manual (Caminho C).
 - **Caminho B — Gerador padrão indisponível, mas o aluno quer configurar outro.** Entregue a metade de conexão para Mack:
   > *"Para gerar esta imagem, precisamos de um caminho de geração. Se a ferramenta configurada no onboarding não estiver disponível, Mack pode conectar Gemini Image, OpenAI Images ou Flux via Replicate. Qual você prefere?"*
   Assim que Mack confirmar que a conexão está online, retorne ao Passo 3.

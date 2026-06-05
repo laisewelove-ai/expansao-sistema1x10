@@ -1,0 +1,36 @@
+{
+  "marca": "Marca Exemplo",
+  "kicker": "@marcaexemplo",
+  "tokens": {
+    "corFundo": "#FFFFFF",
+    "corTexto": "#141414",
+    "corAcento": "#2F6F4F",
+    "corFundoAcento": "#F3F1EC",
+    "fonteDisplay": "'Playfair Display', Georgia, serif",
+    "fonteCorpo": "'Inter', 'Helvetica Neue', Arial, sans-serif",
+    "fontFaceCss": "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700;800&display=swap');",
+    "marca": "Marca Exemplo · tema X"
+  },
+  "slides": [
+    {
+      "tipo": "hook",
+      "headline": "O ERRO que trava 9 em cada 10 lançamentos",
+      "subhead": "E ninguém te avisa antes de você já ter gasto o orçamento."
+    },
+    {
+      "tipo": "corpo",
+      "headline": "Começa pela oferta, não pelo anúncio.",
+      "corpo": "A maioria otimiza criativo antes de validar se alguém quer comprar aquilo. Inverte a ordem."
+    },
+    {
+      "tipo": "corpo",
+      "headline": "Um público, uma promessa.",
+      "corpo": "Falar com todo mundo é falar com ninguém. Estreita até doer e a conversão aparece."
+    },
+    {
+      "tipo": "cta",
+      "headline": "Bora aplicar isso essa semana?",
+      "corpo": "Salva este post e me chama no direct"
+    }
+  ]
+}

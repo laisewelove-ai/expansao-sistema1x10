@@ -79,7 +79,7 @@ Logo da marca + linha de assinatura curta do caderno (tema, número da peça). E
 
 ## Geração de imagem
 
-Usar o modelo de imagem configurado no onboarding da marca (mesmo stack do Pixel). Validar cada imagem por leitura multimodal antes de aplicar. Sem cobertura no banco/gerador, sinalizar em vez de aplicar placeholder.
+Usar a skill `gerar-imagem` embarcada (Caminho A — `codex exec` via OAuth Codex/ChatGPT do aluno, custo zero; ver [[SOP-017-gerar-imagem-estilizada]]), mesmo caminho do Pixel. Validar cada imagem por leitura multimodal antes de aplicar. Sem `codex` disponível, cair no fallback briefing/manual (SOP-017 Caminho C) e sinalizar em vez de aplicar placeholder.
 
 ## Depósito
 
@@ -92,6 +92,10 @@ O caderno é depositado/publicado conforme o canal configurado no `DI-004-<marca
 - Duplicar imagens; pular a VQ de duplicatas.
 - Texto longo por estação (textão) em vez de 1 sentença + 1 visual.
 - Overlay full-screen escurecendo a imagem da marca em vez de máscara local atrás do texto.
+
+## Depósito na dash (opcional · Tier 2)
+
+Se a marca usa a dash visual (Flow, Tier 2), deposite a URL do caderno no campo `caderno.url` do tema, seguindo o [[SOP-depositar-na-dash]] (`t.caderno.url = '…'` e **bumpar `WEWIKI_1X10_SEED_VERSION`**). Opcional: o HTML standalone em `Entregas/Sistema1x10/<marca>/<tema>/` é o espelho — o aluno Tier 1 (só-markdown) opera sem a dash.
 
 ## Referências
 

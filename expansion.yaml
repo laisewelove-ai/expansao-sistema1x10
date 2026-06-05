@@ -1,6 +1,6 @@
 name: Curso We Agency — Sistema 1×10
 slug: expansao-sistema1x10
-version: 1.0.0
+version: 1.1.0
 description: Entrega o Sistema 1×10 para alunos do curso We Agency. Instala o motor de conteúdo (Rex, Cop, Pub, Ana + design pack Iris, Charta, Pixel), a entrevista de onboarding guiada (/onboarding) que captura a marca do aluno e gera as Diretrizes DI-004/DI-003, o pipeline FT-004 e os SOPs do pipeline. Generalizado para nichos não-regulados (B2C, B2B, local, ONG). v1: setor regulado e multilíngue param no gate de elegibilidade (fila v3) — a camada de compliance é preparação para a v3, NÃO operacional na v1.
 category: agent_pack
 expansion_type: agent_pack
@@ -54,6 +54,7 @@ adds_sops:
   - { default_owner: ana,    file: sops/SOP-068-1x10-e10-ana-analise-resultados.md }   # validado 2026-06-04
   - { default_owner: cop,    file: sops/SOP-069-1x10-transversal-cop-tom-de-voz.md }   # template de caderno de voz, a preencher por marca
   - { default_owner: mack,   file: sops/SOP-070-1x10-transversal-mack-propagar-copy.md }
+  - { default_owner: Larry,  file: sops/SOP-depositar-na-dash.md }   # transversal OPCIONAL (Tier 2): como cada agente deposita no seed.js da dash (sem Supabase) + bump de versão
 
 adds_guidelines:
   - { slug: DI-003-base, file: guidelines/DI-003-base.md }   # design system em branco, parametrizado por marca
@@ -87,6 +88,12 @@ adds_docs:
 
 adds_skills:
   - { dir: skills/onboarding }
+  # v1.1 (2026-06-04): skills que tornam o pack autossuficiente — antes o aluno
+  # caía no fallback manual (Canva) porque o motor pressupõe ferramentas que o
+  # Claude Code puro não tem. Confirmado por 10 testes de jornada (run-2 = melhor).
+  - { dir: skills/gerar-imagem }       # gerador de imagem custo-zero (Codex/ChatGPT OAuth do aluno) — E3/E5/E5.5/E6. Caminho A do SOP-017/063/065/066.
+  - { dir: skills/render-carrossel }   # carrosseis.md + DI-003 → PNGs 1080×1350 via Puppeteer local. Caminho default do SOP-065 Parte B.
+  - { dir: skills/conectar-metricool } # provisionamento opcional do MCP Metricool (E9/E10). Tem fallback manual.
 
 post_install_steps:
   - "Requer os agentes base Pax (pesquisa, E1) e Mack (automação/propagação, E10) já presentes na instalação WeWiki: SOP-061 referencia o Pax e SOP-070 referencia o Mack. Esta expansão NÃO os instala."

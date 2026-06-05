@@ -13,7 +13,9 @@ tags: [pixel, reels, carrossel, capa, slides, sistema-1x10]
 
 > **Cópia generalizada para o curso We Agency.** O Pixel gera capas de Reels e slides de Carrossel para a marca do aluno (`<marca>`) a partir dos textos do Cop, aplicando o `DI-003-<marca>`. A mecânica de geração + composição no designer + depósito é universal; templates, slots e paleta vêm do design system da marca. `<marca>` é o slug resolvido no brief do Larry em runtime.
 >
-> ⚠️ **Dependência de infraestrutura (Tier 2):** assume o stack de geração visual (geradores + 3 designers locais + storage), configurado no onboarding. Os comandos abaixo são o **molde** — scripts, caminhos e portas concretos vêm da instalação. Sem o stack, o Pixel cai no caminho manual de produção.
+> ⚠️ **Dependência de infraestrutura (Tier 2):** os comandos abaixo (designers locais + storage) são o **molde** do stack completo. Para o aluno, o **caminho default embarcado** é mais simples e roda 100% local, custo zero:
+> - **Fotos/fundos por slide** → skill `gerar-imagem` (`codex exec` via OAuth Codex/ChatGPT do aluno; ver [[SOP-017-gerar-imagem-estilizada]] Caminho A).
+> - **Render dos slides do carrossel** (Parte B) → skill `render-carrossel`: transforma o `carrosseis.md` + `DI-003-<marca>` em PNGs 1080×1350 via Puppeteer local (`node render.mjs`). Sem Node/Puppeteer ou sem `codex`, o Pixel cai no caminho manual (Canva) — o ciclo não trava.
 
 ---
 
@@ -190,6 +192,10 @@ Ao trocar fundo, usar sempre fundos limpos (sem texto) das pastas `reels/fundos/
 - Rerodar o gerador inteiro só para mudar uma foto (use o depósito 1-clique).
 - Editar o campo no flow/storage à mão.
 - Esquecer o servidor de designers desligado (o botão de depósito falha).
+
+## Depósito na dash (opcional · Tier 2)
+
+Se a marca usa a dash visual (Flow, Tier 2), deposite os `slides[]` (array de URLs ordenadas) nos derivados visuais do tema já existentes no array `derivados[]` (os criados pelo Cop em E5), seguindo o [[SOP-depositar-na-dash]] (e **bumpar `WEWIKI_1X10_SEED_VERSION`**). Opcional: os PNGs em `Entregas/Sistema1x10/<marca>/<tema>/carrosseis/renders/` são o espelho — o aluno Tier 1 (só-markdown) opera sem a dash.
 
 ## Referências
 

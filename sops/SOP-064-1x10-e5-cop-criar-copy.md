@@ -153,6 +153,10 @@ O depósito reflete cada bloco concluído no flow (via o mecanismo configurado n
 - Criar o arquivo em `Entregas/` e considerar concluído sem verificar o flow.
 - Pular a verificação pós-sessão.
 
+## Depósito na dash (opcional · Tier 2)
+
+Se a marca usa a dash visual (Flow, Tier 2), deposite cada peça como um derivado no array `derivados[]` do tema — um `novoDerivado(type,label)` por peça com `headline`/`hook`/`content` preenchidos — seguindo o [[SOP-depositar-na-dash]] (e **bumpar `WEWIKI_1X10_SEED_VERSION`**). Opcional: o `carrosseis.md` em `Entregas/Sistema1x10/<marca>/<tema>/` é o espelho — o aluno Tier 1 (só-markdown) opera sem a dash.
+
 ## Referências
 
 - [[FT-004-sistema-1x10]]

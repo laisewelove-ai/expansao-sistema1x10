@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<!--
+  template.html — UM slide de carrossel 1080×1350 (Instagram 4:5), standalone.
+  TODOS os valores visuais são TOKENS (placeholders __MAIUSCULAS__) substituídos
+  pelo render.mjs a partir do config.json (que carrega o DI-003-<marca>).
+  NADA de cor/fonte de marca específica é hard-coded aqui — só fallbacks neutros.
+
+  Tokens injetados:
+    --cor-fundo / --cor-texto / --cor-acento / --cor-fundo-acento (paleta DI-003 §2)
+    __FONTE_DISPLAY__ / __FONTE_CORPO__  (tipografia DI-003 §3)
+    __FONTE_FACE_CSS__  (bloco @font-face opcional, vazio se usar fonte do sistema)
+    __TIPO__   ('hook' | 'corpo' | 'cta')  → classe no <body> controla o layout
+    __NUMERO__ / __TOTAL__   (badge "03/10")
+    __KICKER__  (handle/nome da marca, lowercase)
+    __HEADLINE__ / __SUBHEAD__ / __CORPO__   (conteúdo do slide)
+    __MARCA__   (assinatura no rodapé)
+-->
+<style>
+  __FONTE_FACE_CSS__
+
+  :root {
+    --cor-fundo: __COR_FUNDO__;
+    --cor-texto: __COR_TEXTO__;
+    --cor-acento: __COR_ACENTO__;
+    --cor-fundo-acento: __COR_FUNDO_ACENTO__;
+    --fonte-display: __FONTE_DISPLAY__;
+    --fonte-corpo: __FONTE_CORPO__;
+    /* escala de espaçamento (DI-003 §4) — base 8px */
+    --gap-xs: 16px;
+    --gap-s: 28px;
+    --gap-m: 48px;
+    --gap-l: 80px;
+    --pad: 96px;          /* margem de segurança do slide */
+    --raio: 28px;         /* raio de canto da escala da marca (sem pílula) */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { width: 1080px; height: 1350px; }
+
+  body {
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-corpo);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ---- Frame: padding generoso, conteúdo em coluna ---- */
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: var(--pad);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---- Topo: kicker + badge de número ---- */
+  .topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+  }
+  .kicker {
+    font-family: var(--fonte-corpo);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+    opacity: 0.72;
+  }
+  .badge {
+    font-family: var(--fonte-corpo);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--cor-acento);
+    border: 2px solid var(--cor-acento);
+    border-radius: 999px;       /* exceção legítima: badge circular/pílula de numeração */
+    padding: 8px 22px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---- Miolo: headline + subhead + corpo ---- */
+  .miolo {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--gap-s);
+  }
+  .headline {
+    font-family: var(--fonte-display);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    font-size: 96px;             /* default corpo; sobrescrito por .hook/.cta */
+  }
+  .subhead {
+    font-family: var(--fonte-corpo);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.25;
+    opacity: 0.92;
+  }
+  .corpo {
+    font-family: var(--fonte-corpo);
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.42;
+    max-width: 46ch;             /* prosa confortável */
+    opacity: 0.88;
+  }
+  /* esconde campos vazios sem deixar buraco de gap */
+  .headline:empty, .subhead:empty, .corpo:empty { display: none; }
+
+  /* ---- Rodapé: assinatura + dica de swipe ---- */
+  .rodape {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--fonte-corpo);
+    font-size: 26px;
+    opacity: 0.6;
+  }
+  .swipe { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+
+  /* ============ VARIAÇÃO: HOOK (slide 1) ============ */
+  body.hook .slide { background: var(--cor-fundo-acento); }
+  body.hook .headline {
+    font-size: 132px;
+    line-height: 0.98;
+  }
+  /* faixa de acento atrás do destaque — leitura a swipe-speed */
+  body.hook .miolo { gap: var(--gap-m); }
+  body.hook .headline::after {
+    content: "";
+    display: block;
+    width: 140px;
+    height: 12px;
+    margin-top: var(--gap-s);
+    background: var(--cor-acento);
+    border-radius: 6px;
+  }
+  body.hook .subhead { font-size: 44px; opacity: 0.96; }
+  body.hook .badge { background: var(--cor-acento); color: var(--cor-fundo-acento); }
+
+  /* ============ VARIAÇÃO: CTA (último slide) ============ */
+  body.cta .slide {
+    background: var(--cor-acento);
+    color: var(--cor-fundo);
+  }
+  body.cta .kicker, body.cta .rodape { color: var(--cor-fundo); opacity: 0.85; }
+  body.cta .badge { color: var(--cor-fundo); border-color: var(--cor-fundo); }
+  body.cta .headline {
+    font-size: 116px;
+    line-height: 1.0;
+  }
+  body.cta .miolo { gap: var(--gap-m); }
+  /* botão-CTA visual (não clicável, é só pintura do slide) */
+  body.cta .corpo {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--cor-fundo);
+    color: var(--cor-acento);
+    font-weight: 700;
+    font-size: 40px;
+    padding: 26px 48px;
+    border-radius: var(--raio);
+    line-height: 1.15;
+    max-width: none;
+    opacity: 1;
+  }
+</style>
+</head>
+<body class="__TIPO__">
+  <div class="slide">
+    <header class="topo">
+      <span class="kicker">__KICKER__</span>
+      <span class="badge">__NUMERO__/__TOTAL__</span>
+    </header>
+
+    <main class="miolo">
+      <h1 class="headline">__HEADLINE__</h1>
+      <p class="subhead">__SUBHEAD__</p>
+      <p class="corpo">__CORPO__</p>
+    </main>
+
+    <footer class="rodape">
+      <span class="assinatura">__MARCA__</span>
+      <span class="swipe">__SWIPE_HINT__</span>
+    </footer>
+  </div>
+</body>
+</html>

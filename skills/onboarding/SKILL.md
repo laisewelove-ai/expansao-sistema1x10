@@ -52,8 +52,14 @@ O Larry conduz e roteia; não escreve o design system sozinho.
 
 Deixe claro: é Tier 2, opcional; o conteúdo entra na dash manualmente por enquanto (integração automática agentes→Flow é trabalho futuro — ver `dashboard/README.md`).
 
+### Passo 4c — Configurar as ferramentas de produção
+Deixe as ferramentas ligadas já no onboarding (detalhe na SOP):
+- **Gerador de imagem (custo zero):** verifique `codex` CLI + login do aluno; registre a skill `gerar-imagem` como Caminho A no DI-004 §06. Sem ela, toda peça visual sai manual (o Claude Code puro não gera imagem).
+- **Render de carrossel:** se a marca usa carrossel, confirme `node`/`puppeteer` para a skill `render-carrossel`.
+- **Publicação/análise (opcional):** se o aluno quiser E9/E10 automáticos, acione a skill `conectar-metricool` (credenciais em `.env` local, nunca no markdown). Senão, modo manual — não trava o ciclo.
+
 ### Passo 5 — Próximo passo
-Anuncie que a marca está configurada e aponte: rodar o primeiro ciclo de teste E0→E10 do FT-004 com um tema piloto.
+Anuncie que a marca está configurada, confirme o estado das ferramentas (imagem/carrossel/publicação) e aponte: rodar o primeiro ciclo de teste E0→E10 do FT-004 com um tema piloto.
 
 ## Anti-padrões
 - Despejar um bloco inteiro de uma vez.

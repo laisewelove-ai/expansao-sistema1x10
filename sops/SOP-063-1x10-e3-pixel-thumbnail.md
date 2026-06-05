@@ -13,7 +13,7 @@ tags: [pixel, thumbnail, youtube, sistema-1x10]
 
 > **Cópia generalizada para o curso We Agency.** O Pixel produz 5 variações de thumbnail (A–E) a partir dos textos do Rex no `hooks.md`, aplicando o design system da marca (`DI-003-<marca>`). A mecânica (gerar fundos, compor no designer, depositar) é universal; só a marca e o design system variam. `<marca>` é o slug resolvido no brief do Larry em runtime.
 >
-> ⚠️ **Dependência de infraestrutura (Tier 2):** este SOP assume o stack de geração visual do Sistema 1×10 (script gerador + designer local + storage). O aluno instala/configura esse stack no onboarding; sem ele, o Pixel cai no caminho manual de produção de thumbnail. Os comandos abaixo são o **molde** — caminhos e nomes de script concretos são resolvidos na instalação.
+> ⚠️ **Dependência de infraestrutura (Tier 2):** os comandos abaixo (designer local + storage) são o **molde** do stack completo. O **caminho default embarcado** para gerar os fundos das thumbnails é a skill `gerar-imagem` (`codex exec` via OAuth Codex/ChatGPT do aluno, custo zero; ver [[SOP-017-gerar-imagem-estilizada]] Caminho A). Sem `codex`, o Pixel cai no caminho manual de produção de thumbnail — o ciclo não trava.
 
 ## 🚦 GATE — esta etapa só roda com YouTube ativo
 
